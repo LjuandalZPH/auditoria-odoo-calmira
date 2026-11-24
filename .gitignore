@@ -1,0 +1,4 @@
+# Secretos del laboratorio: nunca al repositorio
+.env
+config/odoo.conf
+credenciales_prueba.md

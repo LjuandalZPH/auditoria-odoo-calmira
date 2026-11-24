@@ -1,0 +1,35 @@
+# Entorno de laboratorio: Odoo 18 Community + PostgreSQL 16
+# Odoo queda en http://localhost:8069 (HTTP sin cifrar, a propósito para la prueba con Wireshark).
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # Sin "ports": la base de datos NO se expone al host, solo a Odoo por la red interna de Docker.
+
+  odoo:
+    image: odoo:18.0
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      # Solo escucha en el loopback del host. Para que otro equipo de la red llegue
+      # (y así probar el Firewall de Windows) cambiar a "0.0.0.0:8069:8069" (ver README-setup.md).
+      - "127.0.0.1:8069:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./config:/etc/odoo:ro
+      - ./scripts:/mnt/scripts:ro
+
+volumes:
+  db-data:
+  odoo-data:

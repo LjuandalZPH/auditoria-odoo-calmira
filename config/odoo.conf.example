@@ -1,0 +1,9 @@
+[options]
+; Copiar a config/odoo.conf y poner una contraseña maestra robusta. odoo.conf NO se sube al repositorio.
+; Contraseña maestra del gestor de bases de datos (/web/database/manager).
+admin_passwd = cambia-esta-contraseña-maestra
+; Solo se usa la BD del laboratorio
+db_name = calmira
+dbfilter = ^calmira$
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
