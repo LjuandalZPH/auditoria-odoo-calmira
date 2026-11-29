@@ -28,7 +28,11 @@ Archivos del proyecto:
 | `docker-compose.yml` | Define los dos contenedores, el puerto y los volúmenes (datos persistentes) |
 | `.env` | Contraseña de PostgreSQL (secreto, no versionar) |
 | `config/odoo.conf` | Configuración de Odoo; contiene la contraseña maestra (secreto, no versionar) |
-| `scripts/setup_usuarios.py` | Renombra la compañía y crea/actualiza los usuarios y sus permisos |
+| `scripts/setup_usuarios.py` | Renombra la compañía, crea/actualiza los usuarios, sus permisos y sus fichas de empleado (`hr.employee`) |
+| `scripts/verificar_permisos.py` | Genera por XML-RPC (sin modificar datos) la matriz de permisos lectura/escritura por usuario y modelo — evidencia reproducible para A.9.4 |
+| `scripts/generar_qr.py` | Genera el código QR que apunta al catálogo digital |
+| `scripts/endurecer.ps1` | Script de **remediación** (cambiar password de admin, ocultar el gestor de BD, restringir firewall, proxy HTTPS) — ejecutar solo **después** de cerrar las pruebas |
+| `catalogo/index.html` | Catálogo digital estático de productos de Calmira (contexto de negocio, no forma parte del alcance de A.9) |
 | `credenciales_prueba.md` | Contraseñas de todas las cuentas (secreto, no versionar) |
 
 ---
@@ -233,6 +237,68 @@ docker compose up -d db
 docker compose run --rm odoo odoo -d calmira -i base,crm,sale_management,account,stock,hr --load-language=es_CO --stop-after-init
 # luego el comando de "Recrear usuarios" y finalmente:
 docker compose up -d
+```
+
+---
+
+## 9. Evidencia técnica: matriz de permisos por XML-RPC
+
+`scripts/verificar_permisos.py` consulta, para cada usuario, si Odoo permite **leer**
+o **escribir** en los modelos clave (`sale.order`, `crm.lead`, `account.move`,
+`stock.picking`, `hr.employee`, `res.users`) usando `check_access_rights` — una
+llamada de solo consulta, no ejecuta la operación ni modifica datos. Sirve como
+evidencia reproducible para el control A.9.4 (y para regenerar la tabla del §4 si
+cambian los permisos).
+
+```powershell
+$env:PW_SUPERADMIN='admin'
+$env:PW_ADMIN='<ver credenciales_prueba.md>'
+$env:PW_VENDEDOR='<ver credenciales_prueba.md>'
+$env:PW_CONTADOR='<ver credenciales_prueba.md>'
+$env:PW_BODEGA='<ver credenciales_prueba.md>'
+$env:PW_RRHH='<ver credenciales_prueba.md>'
+python scripts/verificar_permisos.py
+```
+
+Imprime una tabla en Markdown lista para pegar en el informe.
+
+---
+
+## 10. Catálogo digital con QR
+
+`catalogo/index.html` es un catálogo estático (sin dependencias de Odoo) con los
+productos de Calmira Distribuciones. Es solo contexto de negocio: **no forma parte
+del alcance de A.9**, salvo que se decida publicarlo con el módulo Website de Odoo,
+en cuyo caso abriría una superficie pública nueva que habría que incluir en el
+alcance.
+
+```powershell
+# 1) Servir el catálogo localmente
+cd catalogo
+python -m http.server 8080
+
+# 2) En otra terminal, generar el QR (usar la IP de la red local, no "localhost",
+#    para que se pueda escanear desde un celular; ver "ipconfig")
+python scripts/generar_qr.py http://192.168.1.50:8080
+```
+
+El QR se guarda en `catalogo/qr_catalogo.png`.
+
+---
+
+## 11. Remediación (solo después de cerrar las pruebas)
+
+`scripts/endurecer.ps1` agrupa las remediaciones de los hallazgos esperados, para
+la comparación "antes/después" en la sustentación. **No ejecutar durante la fase
+de pruebas**: aplicarlas invalida los hallazgos (admin/admin, HTTP sin cifrar,
+gestor de BD expuesto, firewall permisivo).
+
+```powershell
+.\scripts\endurecer.ps1                   # sin parámetros: muestra las opciones
+.\scripts\endurecer.ps1 -BloquearGestorBD
+.\scripts\endurecer.ps1 -GenerarProxyHttps
+.\scripts\endurecer.ps1 -RestringirFirewall   # requiere PowerShell como Administrador
+.\scripts\endurecer.ps1 -CambiarPasswordAdmin # imprime el paso manual (se hace desde la UI)
 ```
 
 La creación por línea de comandos carga datos demo (comportamiento por defecto de Odoo 18) y deja `admin/admin`.

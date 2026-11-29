@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Catálogo — Calmira Distribuciones S.A.S.</title>
+<style>
+  :root {
+    --rojo: #c0392b;
+    --gris: #4a4a4a;
+    --fondo: #f7f5f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--gris);
+  }
+  header {
+    background: var(--rojo);
+    color: white;
+    padding: 24px 16px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: .9; font-size: .9rem; }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  .categoria { margin-bottom: 32px; }
+  .categoria h2 {
+    border-bottom: 2px solid var(--rojo);
+    padding-bottom: 6px;
+    font-size: 1.2rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .producto {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    text-align: center;
+  }
+  .producto .icono {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+  .producto .nombre { font-weight: 600; margin: 4px 0; }
+  .producto .precio { color: var(--rojo); font-weight: 600; }
+  footer {
+    text-align: center;
+    font-size: .8rem;
+    color: #888;
+    padding: 16px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Calmira Distribuciones S.A.S.</h1>
+  <p>Útiles escolares · Papelería · Suministros de oficina</p>
+</header>
+<main>
+
+  <section class="categoria">
+    <h2>Útiles escolares</h2>
+    <div class="grid">
+      <div class="producto"><div class="icono">✏️</div><div class="nombre">Lápices HB x12</div><div class="precio">$6.500</div></div>
+      <div class="producto"><div class="icono">📏</div><div class="nombre">Regla 30 cm</div><div class="precio">$2.800</div></div>
+      <div class="producto"><div class="icono">🎒</div><div class="nombre">Morral escolar</div><div class="precio">$89.900</div></div>
+      <div class="producto"><div class="icono">📓</div><div class="nombre">Cuaderno cuadriculado 100h</div><div class="precio">$5.200</div></div>
+      <div class="producto"><div class="icono">🖍️</div><div class="nombre">Colores x24</div><div class="precio">$12.900</div></div>
+      <div class="producto"><div class="icono">✂️</div><div class="nombre">Tijeras punta roma</div><div class="precio">$3.500</div></div>
+    </div>
+  </section>
+
+  <section class="categoria">
+    <h2>Papelería</h2>
+    <div class="grid">
+      <div class="producto"><div class="icono">📄</div><div class="nombre">Resma papel carta</div><div class="precio">$18.500</div></div>
+      <div class="producto"><div class="icono">🗂️</div><div class="nombre">Carpeta colgante</div><div class="precio">$4.200</div></div>
+      <div class="producto"><div class="icono">📎</div><div class="nombre">Clips metálicos x100</div><div class="precio">$2.100</div></div>
+      <div class="producto"><div class="icono">🖊️</div><div class="nombre">Bolígrafos x10</div><div class="precio">$9.800</div></div>
+      <div class="producto"><div class="icono">📒</div><div class="nombre">Agenda ejecutiva</div><div class="precio">$24.900</div></div>
+    </div>
+  </section>
+
+  <section class="categoria">
+    <h2>Suministros de oficina</h2>
+    <div class="grid">
+      <div class="producto"><div class="icono">🖨️</div><div class="nombre">Tóner compatible</div><div class="precio">$68.000</div></div>
+      <div class="producto"><div class="icono">📦</div><div class="nombre">Caja archivo</div><div class="precio">$15.400</div></div>
+      <div class="producto"><div class="icono">🗃️</div><div class="nombre">Organizador escritorio</div><div class="precio">$32.000</div></div>
+      <div class="producto"><div class="icono">🧷</div><div class="nombre">Grapadora metálica</div><div class="precio">$21.500</div></div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  Catálogo de demostración — Laboratorio de auditoría ISO/IEC 27001 A.9 — Universidad del Valle (2026)
+</footer>
+</body>
+</html>
